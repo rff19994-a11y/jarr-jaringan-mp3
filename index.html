@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARR JARINGAN MP3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b12;color:#fff;font-family:Arial,sans-serif}
+header{padding:55px 20px 45px;text-align:center;background:linear-gradient(135deg,#071b35,#087fbd,#65d9ff);border-radius:0 0 28px 28px}
+h1{font-size:28px;margin:0 0 10px}header p{margin:0;color:#e1f7ff}
+main{padding:25px 18px;max-width:550px;margin:auto}.card{background:#111925;padding:22px;border:1px solid #24384d;border-radius:18px}
+input[type=file]{width:100%;padding:14px;background:#080e18;border:1px solid #30445a;color:white;border-radius:10px}
+button{width:100%;padding:15px;margin-top:16px;border:0;border-radius:12px;color:#00121c;font-weight:bold;font-size:16px;background:linear-gradient(90deg,#4ccfff,#9beaff)}
+button:disabled{opacity:.5}#status{margin-top:15px;color:#9beaff;text-align:center}footer{text-align:center;color:#66788b;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header><h1>JARR JARINGAN MP3</h1><p>Video ke MP3 dengan mudah</p></header>
+<main><div class="card">
+<h3>Konversi Video</h3>
+<p>Pilih video milikmu atau yang kamu punya izin untuk gunakan.</p>
+<form id="form">
+<input type="file" name="video" accept="video/*" required>
+<button id="btn">UBAH KE MP3</button>
+</form><div id="status"></div>
+</div></main>
+<footer>JARR JARINGAN MP3</footer>
+<script>
+const form=document.getElementById("form"),statusBox=document.getElementById("status"),btn=document.getElementById("btn");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();btn.disabled=true;statusBox.textContent="Sedang mengubah video...";
+ try{
+  const response=await fetch("/convert",{method:"POST",body:new FormData(form)});
+  if(!response.ok)throw new Error("Konversi gagal. Coba file video lain.");
+  const blob=await response.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="JARR-JARINGAN-MP3.mp3";a.click();URL.revokeObjectURL(url);
+  statusBox.textContent="Selesai! MP3 berhasil dibuat.";
+ }catch(err){statusBox.textContent=err.message;}
+ btn.disabled=false;
+});
+</script>
+</body></html>
